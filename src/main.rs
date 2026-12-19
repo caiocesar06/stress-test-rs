@@ -1,27 +1,27 @@
 use clap::Parser;
 use std::path::PathBuf;
 
-/// Teste de comentário na struct
+/// Ferramenta de validação de soluções algorítmicas
 #[derive(Debug, Parser)]
-#[command(version, about, long_about = None)]
+#[command(name = "stress", version, about, long_about = None)]
 struct Args {
-    /// Solution
+    /// Caminho para o arquivo da solução
     #[arg(short, long = "sol", default_value = "sol.cpp")]
     solution: PathBuf,
 
-    /// Brute
+    /// Caminho para o arquivo da força bruta
     #[arg(short, long, default_value = "brute.cpp")]
     brute: PathBuf,
 
-    /// Generate
+    /// Caminho para o arquivo do gerador de testes
     #[arg(short, long = "gen", default_value = "gen.cpp")]
     generate: PathBuf,
 
-    /// Tests
+    /// Quantidade de testes a serem feitos
     #[arg(short, long, default_value_t = 1_000)]
     tests: u32,
 
-    /// Keep Temp
+    /// Mantém os arquivos temporários após a execução
     #[arg(short, long)]
     keep_temp: bool,
 }

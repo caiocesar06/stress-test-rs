@@ -4,23 +4,23 @@
 
 ### Caso 1:
 Na pasta já existem os arquivos `sol.cpp`, `brute.cpp` e `gen.cpp`.
-```poweshell
+```powershell
 stress
 ```
 
 ### Caso 2:
 Especificando os nomes dos arquivos e a quantidade de testes
-```poweshell
+```powershell
 stress --sol 1633.cpp --brute 1633_brute.cpp --gen gen.cpp --tests 500
 ```
 
 ### Caso 2 - Versão curta:
-```poweshell
+```powershell
 stress -s 1633.cpp -b 1633_brute.cpp -g gen.cpp -t 500
 ```
 
 ### Caso 3 - Ajuda e versão
-```poweshell
+```powershell
 stress --help
 stress --version
 ```
@@ -62,16 +62,21 @@ stress --version
 
 ## 2026-12-19 — Etapa 1
 **O que fiz:**
+- Estruturei a struct `Args`, preenchendo seus campos com os devidos atributos.
 
 **O que aprendi em Rust:**
 - `#[...]` são atributos: instruções extras para o compilador sobre o item logo abaixo.
   - `derive()`: gera automaticamente a implementação de certas interfaces para suas *structs* e *enums*
   - `arg()`: pertence à uma biblioteca externa chamada *clap*. Configura como cada campo deve se comportar como um argumento no terminal.
 - *clap* não é nativo do Rust, mas é uma bilbioteca externa que permite criar programas de linha de comando (CLI).
+- `PathBuf` é uim tipo de dado da biblioteca padrão feito para armazenar caminhos de arquivo do sistema operacional.
+- `Debug` e `Parser` são *traits* (contratos de comportamento):
+  - `Debug`: ensina a struct a ser impressa com `{:#?}`.
+  - `Parser`: ensina a struct a ler o teminal com `::parse()`.
+- Em Rust não existe *null*, ou seja, um campo pode vir vazio. Para isso, seu tipo precisa ser `Option<T>` (vale `T` ou `None`)
 
 **Onde travei e como resolvi:**
 
 **Referências:**
 - https://rust-br.github.io/rust-book-pt-br/ch12-01-accepting-command-line-arguments.html
 - https://rustlang.com.br/receitas/ler-argumentos-cli/
--
