@@ -27,16 +27,16 @@ stress --version
 
 ## Kanban (WIP = 1)
 ### Fazendo
-- [ ] Etapa 1 — CLI e argumentos (`clap`)
+- [ ] Etapa 2 — Compilação e 1 execução em memória
 
 ### Próximo
-- [ ] Etapa 2 — Compilação e 1 execução em memória
 - [ ] Etapa 3 — Comparador e vereditos (`AC`, `WA`, `RE`, `TLE`)
 - [ ] Etapa 4 — Timeout e medição de tempo
 - [ ] Etapa 5 — Paralelismo (`rayon` + `AtomicBool`)
 
 ### Feito
 - [x] Setup do ambiente Rust (MSVC + `target-dir` fora do Drive)
+- [x] Etapa 1 — CLI e argumentos (`clap`)
 
 ---
 
